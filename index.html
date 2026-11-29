@@ -1301,5 +1301,130 @@ if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("./service-worker.js");
 }
 </script>
+ 
+<style>
+#mb-side-menu-btn {
+  position: fixed;
+  left: 0;
+  top: 45%;
+  z-index: 99999;
+  background: #087f70;
+  color: white;
+  border: 0;
+  padding: 13px 10px;
+  border-radius: 0 12px 12px 0;
+  font-size: 19px;
+  cursor: pointer;
+  box-shadow: 2px 3px 12px #0003;
+}
+
+#mb-side-menu {
+  position: fixed;
+  top: 0;
+  left: -280px;
+  width: 260px;
+  height: 100%;
+  background: #172438;
+  color: white;
+  z-index: 100000;
+  padding: 22px 15px;
+  box-sizing: border-box;
+  transition: left .3s ease;
+  box-shadow: 5px 0 25px #0004;
+}
+
+#mb-side-menu.open {
+  left: 0;
+}
+
+#mb-side-menu .menu-title {
+  font-size: 21px;
+  font-weight: bold;
+  padding: 12px 5px 20px;
+  border-bottom: 1px solid #40516a;
+}
+
+#mb-side-menu .menu-item {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 9px;
+  background: #263b55;
+  color: white;
+  text-align: left;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+#mb-side-menu .menu-item:hover {
+  background: #087f70;
+}
+
+#mb-download-link {
+  display: none;
+  margin: 8px 0 0 15px;
+  padding: 13px;
+  color: #65e5c5;
+  background: #203c49;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+#mb-download-link.show {
+  display: block;
+}
+
+#mb-menu-close {
+  float: right;
+  background: transparent;
+  color: white;
+  border: 0;
+  font-size: 25px;
+  cursor: pointer;
+}
+</style>
+
+<button id="mb-side-menu-btn">☰</button>
+
+<div id="mb-side-menu">
+  <div class="menu-title">
+    My Browser
+    <button id="mb-menu-close">×</button>
+  </div>
+
+  <button class="menu-item" id="mb-app-menu">
+    📱 অ্যাপ ডাউনলোড ▾
+  </button>
+
+  <a id="mb-download-link"
+     href="/my-browser-download-page.html">
+    ⬇️ Download APK
+  </a>
+</div>
+
+<script>
+(function () {
+  const menu = document.getElementById("mb-side-menu");
+  const toggle = document.getElementById("mb-side-menu-btn");
+  const close = document.getElementById("mb-menu-close");
+  const appMenu = document.getElementById("mb-app-menu");
+  const download = document.getElementById("mb-download-link");
+
+  toggle.onclick = () => menu.classList.toggle("open");
+
+  close.onclick = () => menu.classList.remove("open");
+
+  appMenu.onclick = () => {
+    download.classList.toggle("show");
+  };
+
+  download.onclick = () => {
+    menu.classList.remove("open");
+  };
+})();
+ </script>
 </body>
 </html>
